@@ -20,23 +20,20 @@ html,body{
 }
 
 body{
-
     display:flex;
     justify-content:center;
     align-items:center;
 
-    background:#ffffff;
+    background:#B7FDFE;
 
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:Arial, Helvetica, sans-serif;
 
     cursor:pointer;
-
     overflow:hidden;
 
     user-select:none;
     -webkit-user-select:none;
     -webkit-tap-highlight-color:transparent;
-
 }
 
 #phrase{
@@ -46,15 +43,15 @@ body{
 
     text-align:center;
 
-    font-size:clamp(30px,7vw,70px);
+    font-size:clamp(38px, 8vw, 82px);
 
     font-weight:bold;
 
-    line-height:1.25;
+    line-height:1.2;
 
     color:#222;
 
-    transition:opacity .15s;
+    transition:opacity .15s ease;
 
     word-break:break-word;
 
@@ -72,27 +69,27 @@ body{
 
 <script>
 
-const phraseElement=document.getElementById("phrase");
+const phraseElement = document.getElementById("phrase");
 
 function randomIndex(){
 
     if(phrases.length===1)
         return 0;
 
-    let last=parseInt(localStorage.getItem("lastPhrase"));
+    let last = parseInt(localStorage.getItem("lastPhrase"));
 
     if(isNaN(last))
-        last=-1;
+        last = -1;
 
     let index;
 
     do{
 
-        index=Math.floor(Math.random()*phrases.length);
+        index = Math.floor(Math.random() * phrases.length);
 
-    }while(index===last);
+    }while(index === last);
 
-    localStorage.setItem("lastPhrase",index);
+    localStorage.setItem("lastPhrase", index);
 
     return index;
 
@@ -100,22 +97,21 @@ function randomIndex(){
 
 function prepare(text){
 
-    // перенос после /
     return text.replace(/\//g,"/<br>");
 
 }
 
 function showPhrase(){
 
-    phraseElement.style.opacity=0;
+    phraseElement.style.opacity = 0;
 
     setTimeout(()=>{
 
-        const text=phrases[randomIndex()];
+        const text = phrases[randomIndex()];
 
-        phraseElement.innerHTML=prepare(text);
+        phraseElement.innerHTML = prepare(text);
 
-        phraseElement.style.opacity=1;
+        phraseElement.style.opacity = 1;
 
     },120);
 
@@ -123,7 +119,7 @@ function showPhrase(){
 
 showPhrase();
 
-document.body.addEventListener("click",showPhrase);
+document.body.addEventListener("click", showPhrase);
 
 </script>
 
